@@ -1,0 +1,296 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: max-content;
+  min-height: 100%;
+  width: 100%;
+  color: white;
+  background-color: var(--primary-color);
+  background-image: url("./images/bg-image.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  z-index: -2;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    "Open Sans",
+    "Helvetica Neue",
+    sans-serif;
+}
+
+body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  z-index: -1;
+}
+
+a {
+  text-decoration: none;
+  color: white;
+}
+
+li {
+  list-style: none;
+}
+
+:root {
+  --primary-color: #000;
+  --secondary-color: #111;
+
+  --btn-primary: #bb8844;
+  --btn-secondary: #3a2814;
+
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1.8rem;
+  --spacing-lg: 3.2rem;
+
+  --padding-sm: 14px;
+  --padding-md: 16px;
+  --padding-lg: 28px;
+}
+
+header {
+  width: 100%;
+  padding: 24px var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-logo {
+  font-size: 1.8rem;
+  text-shadow: 0 0 8px rgba(212, 175, 55, 0.25);
+  font-family: "Cinzel", serif;
+}
+
+nav .nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+
+nav .nav-links .link-item {
+  position: relative;
+  font-weight: 600;
+}
+
+nav .nav-links .link-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0px;
+  height: 1.2px;
+  background-color: var(--btn-primary);
+  transition: all ease 0.3s;
+}
+
+nav .nav-links .link-item:hover::after {
+  width: 85%;
+}
+
+header button {
+  color: white;
+  background-color: var(--btn-primary);
+  padding: var(--padding-sm) var(--padding-lg);
+  border: none;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all ease 0.5s;
+  letter-spacing: 0.5px;
+}
+
+header button:hover {
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.8);
+}
+
+.hero {
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 400;
+  font-family: sans-serif;
+  text-align: center;
+  padding: 60px var(--spacing-lg);
+  text-shadow: 0px 1.5px 5px rgba(255, 255, 255, 0.8);
+}
+
+.watches {
+  padding: 60px var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.watches .watch-filter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  cursor: pointer;
+}
+
+.watches .watch-filter .category {
+  background-color: var(--secondary-color);
+  padding: 10px var(--padding-lg);
+  border-radius: 50px;
+  transition: all ease 0.4s;
+  font-weight: 600;
+}
+
+.watches .watch-filter .category:hover {
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.8);
+}
+
+.watches .watch-filter .category:first-child {
+  background-color: var(--btn-primary);
+  color: #000;
+}
+
+.watches .watch-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: 40px;
+  row-gap: 40px;
+}
+
+.watches .watch-list .watch-card {
+  width: 350px;
+  height: 420px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--secondary-color);
+  transition: all ease 0.4s;
+  box-shadow: 0px 0px 5px rgba(255, 255, 255, 0.8);
+  position: relative;
+  z-index: 3;
+}
+
+.watches .watch-list .watch-card::after {
+  content: "";
+  width: 100%;
+  height: 0%;
+  bottom: 0;
+  position: absolute;
+  background: linear-gradient(
+    to top,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0.45) 45%,
+    rgba(255, 255, 255, 0.15) 75%,
+    transparent 100%
+  );
+  transition: all ease 0.6s;
+  z-index: 4;
+}
+
+.watches .watch-list .watch-card:hover::after {
+  height: 60%;
+  cursor: pointer;
+}
+
+.watches .watch-list .watch-card .watch-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.watches .watch-list .watch-card .watch-image img {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+}
+
+.watches .watch-list .watch-card .watch-content {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--padding-md);
+  min-height: 170px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 5;
+}
+
+.watches .watch-list .watch-card:hover .watch-content {
+  opacity: 1;
+  cursor: pointer;
+}
+
+.watches .watch-list .watch-card .watch-content .watch-tag {
+  width: fit-content;
+  padding: 5px var(--padding-sm);
+  border-radius: 50px;
+  font-weight: 600;
+  background-color: var(--btn-secondary);
+}
+
+.watches .watch-list .watch-card .watch-content .watch-title {
+  color: var(--secondary-color);
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 20px;
+  line-height: 22px;
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.watches .watch-list .watch-card .watch-content .watch-spec {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--btn-secondary);
+}
+
+#submariner .watch-image {
+  background: url("./images/submariner.webp") center/cover;
+}
+
+#santos .watch-image {
+  background: url("./images/santos.webp") center/cover;
+}
+
+#speedmaster .watch-image {
+  background: url("./images/speedmaster.webp") center/cover;
+}
+
+#calatrava .watch-image {
+  background: url("./images/calatrava.webp") center/cover;
+}
+
+#reverso .watch-image {
+  background: url("./images/reverso.webp") center/cover;
+}
+
+#portugieser .watch-image {
+  background: url("./images/portugieser.webp") center/cover;
+}
+
+@media (max-width: 992px) {
+  nav .nav-links {
+    display: none;
+  }
+}
